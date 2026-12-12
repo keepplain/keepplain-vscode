@@ -3,7 +3,7 @@
     "displayName": "KeepPlain: Claude Code, Codex & Cursor Session History, Usage Limits",
     "description": "Search the session history of Claude Code, Codex, Cursor, Pi and other coding agents on your computer, see your plan's usage limits in the status bar, and find the session behind a line of code. Local, no account.",
     "version": "0.1.0",
-    "publisher": "keepplain",
+    "publisher": "KeepPlain",
     "license": "MIT",
     "icon": "media/icon.png",
     "homepage": "https://keepplain.com",
