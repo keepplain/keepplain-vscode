@@ -1,0 +1,10 @@
+.sandbox/**
+.vscode-test/**
+node_modules/**
+test/**
+docs/**
+media/screenshots/**
+**/*.vsix
+.gitignore
+.idea/**
+.vscode/**

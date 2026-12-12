@@ -1,0 +1,167 @@
+{
+    "name": "keepplain",
+    "displayName": "KeepPlain: Claude Code, Codex & Cursor Session History, Usage Limits",
+    "description": "Search the session history of Claude Code, Codex, Cursor, Pi and other coding agents on your computer, see your plan's usage limits in the status bar, and find the session behind a line of code. Local, no account.",
+    "version": "0.1.0",
+    "publisher": "keepplain",
+    "license": "MIT",
+    "icon": "media/icon.png",
+    "homepage": "https://keepplain.com",
+    "repository": {
+        "type": "git",
+        "url": "https://github.com/keepplain/keepplain-vscode"
+    },
+    "bugs": {
+        "url": "https://github.com/keepplain/keepplain-vscode/issues"
+    },
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "AI",
+        "Other",
+        "Visualization"
+    ],
+    "keywords": [
+        "claude code",
+        "codex",
+        "cursor",
+        "session history",
+        "chat history",
+        "usage limits",
+        "rate limits",
+        "coding agents",
+        "ai history",
+        "search",
+        "blame",
+        "pi",
+        "antigravity",
+        "transcript"
+    ],
+    "galleryBanner": {
+        "color": "#111111",
+        "theme": "dark"
+    },
+    "main": "./src/extension.js",
+    "activationEvents": [
+        "onStartupFinished"
+    ],
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "keepplain",
+                    "title": "KeepPlain",
+                    "icon": "media/activity.svg"
+                }
+            ]
+        },
+        "views": {
+            "keepplain": [
+                {
+                    "type": "webview",
+                    "id": "keepplain.search",
+                    "name": "Sessions"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "keepplain.search",
+                "title": "Search Coding Agent Sessions",
+                "category": "KeepPlain"
+            },
+            {
+                "command": "keepplain.blameLine",
+                "title": "Which Session Wrote This Line?",
+                "category": "KeepPlain"
+            },
+            {
+                "command": "keepplain.showLimits",
+                "title": "Show Plan Usage Limits",
+                "category": "KeepPlain"
+            },
+            {
+                "command": "keepplain.refreshIndex",
+                "title": "Read New Sessions",
+                "category": "KeepPlain"
+            },
+            {
+                "command": "keepplain.downloadProgram",
+                "title": "Download the KeepPlain Program",
+                "category": "KeepPlain"
+            },
+            {
+                "command": "keepplain.openSession",
+                "title": "Open Session",
+                "category": "KeepPlain"
+            }
+        ],
+        "menus": {
+            "editor/context": [
+                {
+                    "command": "keepplain.blameLine",
+                    "when": "resourceScheme == file",
+                    "group": "navigation@90"
+                }
+            ],
+            "commandPalette": [
+                {
+                    "command": "keepplain.openSession",
+                    "when": "false"
+                }
+            ]
+        },
+        "configuration": {
+            "title": "KeepPlain",
+            "properties": {
+                "keepplain.path": {
+                    "type": "string",
+                    "default": "",
+                    "markdownDescription": "The `keepplain` program to run. Empty: `~/.keepplain/bin`, then `PATH`.",
+                    "scope": "machine"
+                },
+                "keepplain.blame.currentLine": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show the agent session behind the current line at its end."
+                },
+                "keepplain.limits.statusBar": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Show the plan's usage limits in the status bar."
+                },
+                "keepplain.limits.agent": {
+                    "type": "string",
+                    "enum": [
+                        "auto",
+                        "claude",
+                        "codex"
+                    ],
+                    "enumDescriptions": [
+                        "The agent with the newest reading",
+                        "Claude Code",
+                        "Codex"
+                    ],
+                    "default": "auto",
+                    "description": "Whose limits the status bar shows."
+                },
+                "keepplain.index.readOnOpen": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Read new sessions when the Sessions view opens, if the last reading is older than ten minutes."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "test": "node --test \"test/unit/*.test.mjs\"",
+        "package": "vsce package --no-dependencies",
+        "live": "node test/live/run.mjs"
+    },
+    "devDependencies": {
+        "@vscode/test-electron": "3.1.0",
+        "@vscode/vsce": "4.1.1",
+        "playwright-core": "1.65.2"
+    }
+}

@@ -1,0 +1,111 @@
+/* What the site's turns take from the view around them (TRANSCRIPT_TURNS_NEEDS), from the editor's theme. */
+body {
+    --fg: var(--vscode-editor-foreground);
+    --bg: var(--vscode-editor-background);
+    --muted: var(--vscode-descriptionForeground);
+    --faint: var(--vscode-disabledForeground, var(--vscode-descriptionForeground));
+    --line: var(--vscode-editorWidget-border, var(--vscode-panel-border, rgba(128, 128, 128, 0.3)));
+    --panel: var(--vscode-textCodeBlock-background, var(--vscode-editorWidget-background));
+    --mark: #ff8a5b;
+    --good: var(--vscode-gitDecoration-addedResourceForeground, #3fb950);
+    --bad: var(--vscode-errorForeground, #f85149);
+    --kt-top: 0px;
+    background: var(--vscode-editor-background);
+    color: var(--vscode-editor-foreground);
+    padding: 0 28px 40px;
+    max-width: 900px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.kt-doc code,
+.kt-doc pre {
+    font-family: var(--vscode-editor-font-family);
+}
+.kp-head {
+    padding: 18px 0 8px;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 12px;
+}
+.kp-head h1 {
+    font-size: 1.25em;
+    font-weight: 600;
+    margin: 0 0 4px;
+}
+.kp-meta {
+    margin: 0;
+    color: var(--muted);
+}
+.kp-resume:empty {
+    display: none;
+}
+.kp-resume {
+    margin-top: 10px;
+}
+.kp-resume-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.kp-resume button {
+    width: auto;
+    flex: none;
+    font: inherit;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 2px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    cursor: pointer;
+}
+.kp-resume button.primary {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+}
+.kp-resume button.primary:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+.kp-resume button.secondary {
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+}
+.kp-resume button.secondary:hover {
+    background: var(--vscode-button-secondaryHoverBackground);
+}
+.kp-resume button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+.kp-why,
+.kp-said {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+.kp-said.bad {
+    color: var(--bad);
+}
+/* A path the session names that is a file on this computer: a click opens it beside the session. */
+code.kp-file {
+    cursor: pointer;
+    color: var(--vscode-textLink-foreground);
+}
+code.kp-file:hover {
+    text-decoration: underline;
+    color: var(--vscode-textLink-activeForeground);
+}
+.kp-agent {
+    color: var(--vscode-textLink-foreground);
+}
+.kp-more {
+    margin: 10px 0;
+}
+.kp-more:empty {
+    display: none;
+}
+.kp-block {
+    scroll-margin-top: 12px;
+}
+.kp-target {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: 6px;
+    border-radius: 2px;
+}
